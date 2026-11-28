@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://a.espncdn.com https://i.ytimg.com; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://site.api.espn.com https://site.web.api.espn.com https://data-api.binance.vision https://fapi.binance.com wss://data-stream.binance.vision https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="SOBO TERMINAL: live Indian markets, F&amp;O, commodities, world monitor, live TV, sports and the Sobo Coins play-money casino in one premium terminal.">
+<meta name="theme-color" content="#09090a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOBO">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="SOBO TERMINAL">
+<meta property="og:description" content="Markets, world, sports and a play-money casino in one premium terminal.">
+<meta property="og:image" content="icon-512.png">
+<title>SOBO TERMINAL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sobot.css" integrity="sha384-y9avNfF3RfHwyzKqKaJAN0k13cnq1JdlE7++TZUlfWhdhr7KlDR1bn8AYCdB2aaJ">
+<link rel="stylesheet" href="play.css" integrity="sha384-awDBFLCiHSKQz+Q4rKO5TuNtafQrRC9If+Ch06mmdHpgYFhksrlh4nYiXH+yfG5e">
+<link rel="stylesheet" href="tutorial-video.css" integrity="sha384-EtTthWjF9phpjsrGVArVaUXfKSsdHNtVnJHrWygEtXxXowXRInPSFm63tx3XXPwr">
+<link rel="stylesheet" href="terminal.css" integrity="sha384-kghzNRGKJIaPKEc5mynvp1c2jvoRvJe8r7cBXFLoQsvZZF8XK1IB6v6w8mlBjHca">
+</head>
+<body>
+<div class="splash" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e2bd"/><stop offset=".55" stop-color="#cdb27c"/><stop offset="1" stop-color="#8f7442"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="#111113" stroke="url(#lg0)" stroke-width="2"/><path d="M41 21.5c-2.2-2.4-5.4-3.6-9-3.6-5.6 0-9.6 3-9.6 7.4 0 9.6 19.6 5.4 19.6 14.4 0 4.6-4.3 7.6-10.2 7.6-4 0-7.6-1.5-10-4.2" fill="none" stroke="url(#lg0)" stroke-width="4.2" stroke-linecap="round"/><path d="M14 32h6M44 32h6" stroke="#cdb27c" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg><div class="splash-name">SOBO <b>TERMINAL</b></div><i class="splash-bar"></i></div>
+
+<section id="gate" class="gate" aria-label="Sign in">
+  <div class="gate-body">
+    <div class="crest-logo"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e2bd"/><stop offset=".55" stop-color="#cdb27c"/><stop offset="1" stop-color="#8f7442"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="#111113" stroke="url(#lg1)" stroke-width="2"/><path d="M41 21.5c-2.2-2.4-5.4-3.6-9-3.6-5.6 0-9.6 3-9.6 7.4 0 9.6 19.6 5.4 19.6 14.4 0 4.6-4.3 7.6-10.2 7.6-4 0-7.6-1.5-10-4.2" fill="none" stroke="url(#lg1)" stroke-width="4.2" stroke-linecap="round"/><path d="M14 32h6M44 32h6" stroke="#cdb27c" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="brand">SOBO <b>TERMINAL</b></div>
+    <div class="gate-sub">markets · world · live tv · sports · casino</div>
+    <div class="launch-pill"><i></i>Free during launch · was ₹3,333/month</div>
+    <div class="gtabs" role="tablist">
+      <button type="button" data-gtab="in" class="on" role="tab">Sign in</button>
+      <button type="button" data-gtab="up" role="tab">Create account</button>
+      <button type="button" data-gtab="key" role="tab">Login key</button>
+    </div>
+
+    <form id="f-in" class="gform" autocomplete="on" novalidate data-gpane="in">
+      <input id="in-email" type="email" autocomplete="username" maxlength="254" placeholder="Email" aria-label="Email">
+      <input id="in-pass" type="password" autocomplete="current-password" maxlength="128" placeholder="Password" aria-label="Password">
+      <button class="unseal" type="submit"><span>Sign in</span></button>
+      <div class="glinks"><button type="button" id="forgot">Forgot password?</button><button type="button" id="resend">Resend email link</button></div>
+    </form>
+
+    <form id="f-up" class="gform hidden" autocomplete="on" novalidate data-gpane="up">
+      <input id="up-name" type="text" autocomplete="nickname" maxlength="24" placeholder="Display name" aria-label="Display name">
+      <input id="up-email" type="email" autocomplete="email" maxlength="254" placeholder="Email" aria-label="Email">
+      <input id="up-phone" type="tel" autocomplete="tel" maxlength="18" inputmode="tel" placeholder="Mobile number (e.g. 98765 43210)" aria-label="Mobile number">
+      <input id="up-pass" type="password" autocomplete="new-password" maxlength="128" placeholder="Password (10+ letters and numbers)" aria-label="Password">
+      <label class="chk"><input id="up-adult" type="checkbox"> I am 18 or older</label>
+      <label class="chk"><input id="up-terms" type="checkbox"> I accept the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></label>
+      <button class="unseal" type="submit"><span>Create free account</span></button>
+      <p class="gnote">We email you a link to confirm. Your phone is saved for account recovery; SMS checks come later.</p>
+    </form>
+
+    <form id="unlock" class="gform hidden" autocomplete="off" novalidate data-gpane="key">
+      <label class="field">
+        <input id="pass" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Personal login key" aria-label="Login key">
+        <button id="peek" type="button" class="peek" aria-label="Show login key"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </label>
+      <button id="go" class="unseal" type="submit"><span>Unlock</span></button>
+    </form>
+    <div id="gate-msg" class="gate-msg" role="status" aria-live="polite"></div>
+
+    <div class="gate-alt">
+      <button type="button" id="preview" class="ghost">Try the free preview</button>
+      <button type="button" id="seeplans" class="ghost">See plans</button>
+    </div>
+  </div>
+  <div class="gate-foot">
+    <span class="age">18+</span> Not investment advice · paper trading only · Sobo Coins are play money, no real money
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="responsible.html">Responsible play</a></nav>
+  </div>
+</section>
+
+<div id="app" class="app hidden" aria-hidden="true">
+  <div id="annc" class="annc hidden" role="status"></div>
+  <header class="top">
+    <div class="mark"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e2bd"/><stop offset=".55" stop-color="#cdb27c"/><stop offset="1" stop-color="#8f7442"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="#111113" stroke="url(#lg2)" stroke-width="2"/><path d="M41 21.5c-2.2-2.4-5.4-3.6-9-3.6-5.6 0-9.6 3-9.6 7.4 0 9.6 19.6 5.4 19.6 14.4 0 4.6-4.3 7.6-10.2 7.6-4 0-7.6-1.5-10-4.2" fill="none" stroke="url(#lg2)" stroke-width="4.2" stroke-linecap="round"/><path d="M14 32h6M44 32h6" stroke="#cdb27c" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg><span>SOBO <b>TERMINAL</b></span><i></i></div>
+    <span class="clock num" id="clock"></span>
+    <button id="fresh" class="fresh" type="button" aria-label="Data freshness"><i></i><span>—</span></button>
+    <button id="probtn" class="probtn" type="button" aria-label="Plans and account">PRO</button>
+    <button id="langbtn" class="iconbtn" type="button" aria-label="Language" title="Language"><span class="lang-mark">अ</span></button>
+    <button id="alertbtn" class="iconbtn" type="button" aria-label="Price alerts" title="Price alerts">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M12 4a5 5 0 0 1 5 5v2.2c0 .8.3 1.6.9 2.2L19 15H5l1.1-1.6A3.2 3.2 0 0 0 7 11.2V9a5 5 0 0 1 5-5z"/><path d="M9 15a3 3 0 0 0 6 0"/></svg>
+    </button>
+    <button id="lock" class="lockbtn" type="button" aria-label="Lock now">
+      <svg viewBox="0 0 36 36" class="idle-ring"><circle cx="18" cy="18" r="16"/></svg>
+      <svg viewBox="0 0 24 24" class="ico"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>
+    </button>
+  </header>
+  <div class="tape" aria-label="Live ticker"><div class="tape-track" id="tape"></div></div>
+  <main id="view" tabindex="-1"></main>
+  <nav class="dock" id="dock" aria-label="Sections">
+    <i class="dock-pill" id="pill"></i>
+    <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></button>
+    <button data-go="pulse"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 4-7 5 5"/><path d="M3 21h18"/></svg><span>Markets</span></button>
+    <button data-go="world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg><span>World</span></button>
+    <button data-go="play"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 8l8 4-8 4z"/></svg><span>Casino</span></button>
+    <button data-go="sports"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.8h-5L8 10z"/><path d="M12 3v4M21 10.5l-5-.5M18 19l-3.5-4.2M6 19l3.5-4.2M3 10.5l5-.5"/></svg><span>Sports</span></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="config.js" integrity="sha384-Jc6cTVqzGVCFFuEzXm1Xv/fCV9T62X7t7iINdUmbeFGd/SF8YeWfDEZqAAYRXGRE"></script>
+<script src="vendor/supabase.min.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"></script>
+<script src="acct.js" integrity="sha384-lgxjV9f/F880JvfVv2SeWItVkwuV2X/szQmEW2GVO61goVsU3CKjAnovzfCiVfxo"></script>
+<script src="markets_x.js" integrity="sha384-uyqUIjHXKkE4w6Ao6RVNlULKM/1VQgSHhDJwypp403fnN36fjdpI/emp/TaYe4R4"></script>
+<script src="feed.js" integrity="sha384-O6b6J3wu1Nzu0/chuaA3MBpH0qbi9Zjj9fZjAOJyrp1S19fmCrNbE8vWQG3Audfc"></script>
+<script src="world.js" integrity="sha384-aGTrgL3/ZaMhV6zE144XVOlaRfW8VHsqOqwiAWstZRd7XfUY86i/9txa80DFYeN3"></script>
+<script src="live.js" integrity="sha384-xuPJ5s+qqfMai+QobtjqjctfRLUWJbQ2mJsqqV28OqsWkJucs398eyHsNuee6GDL"></script>
+<script src="chi.js" integrity="sha384-iocArdSwTBzKd/FJtnH5u4CaMDQd3RSPV3/kgSDrqbn8G9c2d/Ugzmck0u/YdMWg"></script>
+<script src="play.js" integrity="sha384-YJ9aHbxPqR1cNsAkhPYCB17WqW1XWYHsjKSUt8pXll1cqsdGGcc/gUD33rExpGE3"></script>
+<script src="coins.js" integrity="sha384-vD7orQxkDGRUOG9UN/W07Ziufw95SPMKJi5YIeIE56QshZVoA04h+ACLjkKaLrKi"></script>
+<script src="teach.js" integrity="sha384-gIU1JBZ0bRfcWPI4eLEIQ6M/q+/3SDDDc0lEPYJE9YNyfYDgW7cCMwsGc4Y2ZCD/"></script>
+<script src="tutorial-video.js" integrity="sha384-9aHHs2LiiO6MWZvLk+lRlY5tgRxrQzNRyNSi1TdKf9BIRo/MY93NOQmHWZcvXmE8"></script>
+<script src="chi9.js" integrity="sha384-HnFui6+wdoK1WZGp9V6T1+fgAErAFU3RcVUp/CgsxgzjK945qWW/BlmKu1Rs3a7u"></script>
+<script src="plans.js" integrity="sha384-4+Li20erwJhA1GntzU1p2ZVW1XZQuF+98MU43QiYACkp50cOtxQRuP5DgbkqtHyb"></script>
+<script src="app.js" integrity="sha384-F9WtRAUwjUbjMetxLlKAgOErPoE47UxCDxkH6C7UcPKRS24Kq5gaKFH2MhFYYz36"></script>
+</body>
+</html>
