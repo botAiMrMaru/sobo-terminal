@@ -2,7 +2,7 @@
    Access: a personal login key, a free account (Supabase), or the free preview. */
 (() => {
   'use strict';
-  if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) { document.documentElement.textContent = ''; return; } }
+  if (window.top !== window.self) { let same = false; try { same = window.top.location.origin === location.origin; } catch (e) {} if (!same) { try { window.top.location = window.location.href; } catch (e) {} document.documentElement.textContent = ''; return; } } // only same-origin framing (Portal)
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const TCFG = window.SOBOT_CFG || {}; const IDLE_MS = TCFG.idleMsTest || 10 * 60 * 1000, POLL_MS = TCFG.pollMsTest || 75 * 1000;
   let D = null, section = 'home', pollT = null, unsub = null, lastAct = Date.now();
