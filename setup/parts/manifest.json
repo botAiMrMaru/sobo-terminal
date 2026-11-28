@@ -1,0 +1,70 @@
+{
+  "total": 8,
+  "parts": [
+    {
+      "part": 1,
+      "file": "01.sql",
+      "title": "Tables",
+      "blurb": "Creates the empty boxes that will hold accounts and settings.",
+      "lines": 77,
+      "chars": 3738
+    },
+    {
+      "part": 2,
+      "file": "02.sql",
+      "title": "Sign-up helpers",
+      "blurb": "Sets the rules that run when someone creates an account.",
+      "lines": 48,
+      "chars": 2828
+    },
+    {
+      "part": 3,
+      "file": "03.sql",
+      "title": "Privacy locks",
+      "blurb": "Makes sure each person can only see their own data.",
+      "lines": 18,
+      "chars": 1232
+    },
+    {
+      "part": 4,
+      "file": "04.sql",
+      "title": "Account tools",
+      "blurb": "Lets a signed-in person open their profile and save play progress.",
+      "lines": 62,
+      "chars": 3551
+    },
+    {
+      "part": 5,
+      "file": "05.sql",
+      "title": "Board and settings",
+      "blurb": "Adds the public leaderboard and the public on/off switches.",
+      "lines": 29,
+      "chars": 1492
+    },
+    {
+      "part": 6,
+      "file": "06.sql",
+      "title": "Admin tools A",
+      "blurb": "Lets the owner list users and suspend or delete an account.",
+      "lines": 65,
+      "chars": 4619
+    },
+    {
+      "part": 7,
+      "file": "07.sql",
+      "title": "Admin tools B",
+      "blurb": "Lets the owner set coins, post announcements and change settings.",
+      "lines": 60,
+      "chars": 3730
+    },
+    {
+      "part": 8,
+      "file": "08.sql",
+      "title": "Permissions",
+      "blurb": "Turns on the tools for the website. Run this last.",
+      "lines": 20,
+      "chars": 1759
+    }
+  ],
+  "siteUrl": "https://botaimrmaru.github.io/sobo-terminal/"
+}
