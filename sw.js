@@ -1,5 +1,5 @@
 /* SOBO TERMINAL app-shell cache. The sealed feed, accounts API and live data are never cached. */
-const V = 'sobo-terminal-v1';
+const V = 'sobo-terminal-v2';
 const SHELL = ['./', 'index.html', 'sobot.css', 'play.css', 'terminal.css', 'tutorial-video.css', 'legal.css', 'config.js', 'vendor/supabase.min.js', 'acct.js', 'feed.js', 'markets_x.js', 'world.js', 'live.js', 'chi.js', 'play.js', 'coins.js', 'teach.js', 'tutorial-video.js', 'chi9.js', 'plans.js', 'app.js',
   'privacy.html', 'terms.html', 'refund.html', 'responsible.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/geist.woff2', 'fonts/geistmono.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -9,22 +9,38 @@
 <meta name="theme-color" content="#09090a">
 <title>ADMIN TERMINAL · SOBO</title>
 <link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="admin.css" integrity="sha384-w5V1xdQv3F12P1d0gffK6JD2pYALFUHnoUVkf+yD4BQCYedXArGAiEzi05Loqowz">
+<link rel="stylesheet" href="admin.css" integrity="sha384-r2zDi1ApI8sRIzUhj8m/yTxK6vZ8ppYSvwR+6L4Kp4L70cSo0HjdhcOFuJ3BYBik">
 </head>
 <body>
 <section id="login" class="card narrow">
   <div class="brand">SOBO <b>ADMIN TERMINAL</b></div>
   <p class="sub">Owner only · 2-step sign-in required</p>
   <form id="f-login" autocomplete="on" novalidate>
-    <input id="a-email" type="email" autocomplete="username" maxlength="254" placeholder="Admin email">
-    <input id="a-pass" type="password" autocomplete="current-password" maxlength="128" placeholder="Password">
+    <div class="afield">
+      <label for="a-email">Admin email</label>
+      <input id="a-email" type="email" autocomplete="username" inputmode="email" maxlength="254" placeholder="you@email.com" autocapitalize="off" spellcheck="false" required>
+    </div>
+    <div class="afield">
+      <label for="a-pass">Password</label>
+      <div class="acontrol">
+        <input id="a-pass" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required>
+        <button type="button" class="peek" id="a-peek" aria-label="Show password" aria-pressed="false" aria-controls="a-pass">Show</button>
+      </div>
+    </div>
     <button type="submit" class="gold">Sign in</button>
+    <p class="sub">Use your password. A reset email is not needed if you already know it.</p>
   </form>
   <div id="mfa" class="hidden">
     <p id="mfa-help" class="sub"></p>
     <img id="mfa-qr" class="qr hidden" alt="Authenticator QR code">
     <code id="mfa-secret" class="secret hidden"></code>
-    <form id="f-mfa" novalidate><input id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"><button type="submit" class="gold">Verify</button></form>
+    <form id="f-mfa" novalidate>
+      <div class="afield">
+        <label for="a-code">6-digit authenticator code</label>
+        <input id="a-code" class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="000000">
+      </div>
+      <button type="submit" class="gold">Verify</button>
+    </form>
   </div>
   <p id="msg" class="msg" role="status" aria-live="polite"></p>
   <p class="foot"><a href="../">← SOBO TERMINAL</a></p>
@@ -64,6 +80,6 @@
 </div>
 <script src="../config.js" integrity="sha384-fLRaTPC1n/kVNNbU9yUqsury8RDiu90fflPnVCkb8+ZpkX8TvvXIjlPrXJx15wmn"></script>
 <script src="../vendor/supabase.min.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"></script>
-<script src="admin.js" integrity="sha384-BuPKSbigWKLby2mpL/m45uiPENEDaJoh+tzhuR/LT7IADX8d92pXUo9qrRcJsWyp"></script>
+<script src="admin.js" integrity="sha384-DNNUxxTEvmAgD83DW2JT1cgLvUfzHUAHIAlf6u9C8LKdZmSGOwYpzly1q/kAQrxH"></script>
 </body>
 </html>

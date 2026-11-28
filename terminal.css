@@ -155,3 +155,38 @@
 .ach.on i{background:var(--gg);box-shadow:0 0 14px rgba(205,178,124,.45)}
 .fun.big{padding:12px 14px;border:1px solid var(--goldl);border-radius:12px;background:var(--goldd);text-transform:none;letter-spacing:.02em;font-size:12px;line-height:1.5}
 .fun.big a{text-decoration:underline}
+
+/* Accessible sign-in */
+.offline-banner{margin:0 0 14px;padding:10px 12px;border:1px solid rgba(217,112,107,.45);border-radius:10px;background:rgba(217,112,107,.12);color:#f0c2bf;font-size:13px;line-height:1.4;text-align:center}
+.gfield{display:flex;flex-direction:column;gap:6px}
+.gfield label{font:500 13px/1.3 var(--sans);color:var(--tx2)}
+.gfield input,.gcontrol input{width:100%;min-height:48px;height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:var(--s0);outline:0;font:400 16px/1.2 var(--sans);color:var(--tx);transition:border-color .2s,box-shadow .2s}
+.gfield input::placeholder,.gcontrol input::placeholder{color:#8a8a94;font-family:var(--sans);letter-spacing:0}
+.gcontrol{position:relative;display:flex;align-items:center}
+.gcontrol input{padding-right:52px}
+.gcontrol .peek,.gform .peek{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;color:var(--tx2);display:grid;place-items:center;background:none;border:0;border-radius:8px}
+.gcontrol .peek svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.gcontrol .peek.on,.gform .peek.on{color:var(--gold2)}
+.gfield input:focus,.gcontrol input:focus,.gform>input:focus,.gform button:focus-visible,.gtabs button:focus-visible,.ghost:focus-visible,.peek:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold)
+}
+.gtabs button{min-height:48px;height:48px;font-size:13px}
+.gform .unseal,.gform .ghost.wide,.g-google{min-height:48px;height:48px;width:100%}
+.ghost.wide{border:1px solid var(--line2);border-radius:10px;font:500 13px/1 var(--sans);color:var(--tx2)}
+.glinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.glinks button{min-height:48px;padding:0 8px;font-size:13px;color:var(--gold2);text-decoration:underline}
+.chk{min-height:48px;font-size:13.5px;color:var(--tx)}
+.chk input{width:22px;height:22px;flex:0 0 22px}
+.gnote{font-size:13px;color:var(--tx2);line-height:1.45}
+.gate-msg{min-height:20px;margin-top:12px;line-height:1.45;font-size:13.5px;color:var(--tx2);text-align:center}
+.gate-msg.err{color:#f0c2bf}
+.gate-next{margin-top:8px}
+.or{display:flex;align-items:center;gap:10px;margin:2px 0;color:var(--tx2);font-size:12px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line2)}
+.g-google{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #dadce0;border-radius:10px;background:#fff;color:#1f1f1f;font:600 14px/1 var(--sans)}
+.g-google svg{width:18px;height:18px}
+.g-google:hover{background:#f7f7f7}
+.otp-input{min-height:56px!important;height:56px!important;font:600 28px/1 var(--mono)!important;letter-spacing:.4em;text-align:center;text-indent:.4em}
+.gform .unseal:disabled,.g-google:disabled,.ghost:disabled{opacity:.55;cursor:wait}
+.gform[aria-busy="true"] .unseal span{opacity:.85}
+@media (prefers-reduced-motion:reduce){.gform input,.gcontrol input{transition:none}}

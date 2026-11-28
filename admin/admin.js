@@ -13,6 +13,22 @@
   if (!CFG.url || !CFG.anonKey || !window.supabase) { msg('Accounts backend is not connected yet. Add the Supabase URL and anon key to config.js.', true); $('#f-login button').disabled = true; return; }
   const sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'sobo-admin-auth' } });
 
+  const LAST = 'sobo-admin-last-email';
+  const lastEmail = () => { try { return localStorage.getItem(LAST) || ''; } catch (e) { return ''; } };
+  const rememberEmail = (e) => { try { if (e) localStorage.setItem(LAST, e); } catch (x) {} };
+  const explain = (e) => {
+    const m = String((e && (e.message || e.error_description || e.code)) || e || 'Something went wrong');
+    if (/failed to fetch|networkerror|offline/i.test(m) || (typeof navigator !== 'undefined' && navigator.onLine === false))
+      return 'You appear to be offline. Check your connection and try again.';
+    if (/invalid login|invalid_credentials|wrong/i.test(m)) return 'That email or password is wrong. Try the password again. A reset email is not needed if you remember it.';
+    if (/rate limit|too many/i.test(m)) return 'The free email service has paused. Sign in with your password — you do not need to wait for an email.';
+    if (/invalid|expired|code did not/i.test(m) && /code|token|otp|mfa|factor/i.test(m)) return 'That 6-digit code did not work. Open your authenticator app and type the latest code.';
+    return m.slice(0, 180);
+  };
+  const peek = $('#a-peek'), pass = $('#a-pass');
+  if (peek && pass) peek.addEventListener('click', () => { const on = pass.type === 'password'; pass.type = on ? 'text' : 'password'; peek.textContent = on ? 'Hide' : 'Show'; peek.setAttribute('aria-pressed', on ? 'true' : 'false'); peek.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
+  const saved = lastEmail(); if (saved && $('#a-email') && !$('#a-email').value) $('#a-email').value = saved;
+
   let factorId = null, page = 0; const PAGE = 50; let lastAct = Date.now();
   const IDLE = 15 * 60 * 1000;
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { lastAct = Date.now(); }, { passive: true }));
@@ -42,7 +58,7 @@
       $('#mfa-secret').textContent = data.totp.secret; $('#mfa-secret').classList.remove('hidden');
       $('#mfa-help').textContent = 'Set up 2-step sign-in: scan this QR code with Google Authenticator, Microsoft Authenticator or Authy, then type the 6-digit code.';
     }
-    $('#a-code').focus();
+    const c = $('#a-code'); if (c) { c.value = ''; c.setAttribute('autocomplete', 'one-time-code'); c.focus(); }
   }
   async function enter() {
     const { data: ok, error } = await sb.rpc('is_admin');
@@ -53,23 +69,28 @@
     lastAct = Date.now(); tab('stats');
   }
 
+  let loginBusy = false;
   $('#f-login').addEventListener('submit', async (e) => {
-    e.preventDefault(); const l = lk();
+    e.preventDefault(); if (loginBusy) return; const l = lk();
     if (l.until > Date.now()) { msg('Locked. Try again in ' + Math.ceil((l.until - Date.now()) / 60000) + ' min.', true); return; }
     const email = $('#a-email').value.trim().toLowerCase(), password = $('#a-pass').value;
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) || !password) { msg('Enter email and password.', true); return; }
+    loginBusy = true; const btn = $('#f-login button[type="submit"]'); if (btn) btn.disabled = true;
     msg('Signing in…');
     const { error } = await sb.auth.signInWithPassword({ email, password }); $('#a-pass').value = '';
-    if (error) { l.n += 1; if (l.n >= 3) l.until = Date.now() + Math.min(60, 5 * 2 ** (l.n - 3)) * 60000; setLk(l); msg(/invalid/i.test(error.message) ? 'Wrong email or password.' : error.message, true); return; }
-    setLk({ n: 0, until: 0 }); sb.rpc('log_event', { p_action: 'sign_in' }).then(() => {}, () => {}); msg(''); afterPassword();
+    if (error) { l.n += 1; if (l.n >= 3) l.until = Date.now() + Math.min(60, 5 * 2 ** (l.n - 3)) * 60000; setLk(l); msg(explain(error), true); loginBusy = false; if (btn) btn.disabled = false; return; }
+    rememberEmail(email); setLk({ n: 0, until: 0 }); sb.rpc('log_event', { p_action: 'sign_in' }).then(() => {}, () => {}); msg(''); loginBusy = false; if (btn) btn.disabled = false; afterPassword();
   });
   $('#f-mfa').addEventListener('submit', async (e) => {
-    e.preventDefault(); const code = $('#a-code').value.trim();
-    if (!/^\d{6}$/.test(code)) { msg('Enter the 6-digit code.', true); return; }
+    e.preventDefault(); if (loginBusy) return; const code = $('#a-code').value.replace(/\D/g, '');
+    if (!/^\d{6}$/.test(code)) { msg('Enter the 6-digit code from your authenticator app.', true); return; }
+    loginBusy = true; const btn = $('#f-mfa button[type="submit"]'); if (btn) btn.disabled = true;
     const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code }); $('#a-code').value = '';
-    if (error) { const l = lk(); l.n += 1; if (l.n >= 5) l.until = Date.now() + 15 * 60000; setLk(l); msg('That code did not work.', true); return; }
-    setLk({ n: 0, until: 0 }); msg(''); enter();
+    if (error) { const l = lk(); l.n += 1; if (l.n >= 5) l.until = Date.now() + 15 * 60000; setLk(l); msg(explain(error) || 'That code did not work. Try the latest 6-digit code.', true); loginBusy = false; if (btn) btn.disabled = false; $('#a-code').focus(); return; }
+    setLk({ n: 0, until: 0 }); msg(''); loginBusy = false; if (btn) btn.disabled = false; enter();
   });
+  const codeInp = $('#a-code');
+  if (codeInp) codeInp.addEventListener('input', () => { codeInp.value = codeInp.value.replace(/\D/g, '').slice(0, 6); if (codeInp.value.length === 6) $('#f-mfa').requestSubmit(); });
   $('#out').addEventListener('click', () => signOut());
 
   function tab(t) {

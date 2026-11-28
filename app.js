@@ -559,7 +559,42 @@
   }
   window.SOBOT = Object.freeze({ lock: () => (Feed.unlocked || MODE) && lock('Locked.') });
 
-  const gateMsg = (t, err) => { const m = $('#gate-msg'); if (!m) return; m.textContent = t; m.classList.toggle('err', !!err); };
+  const gateMsg = (t, err, action) => {
+    const m = $('#gate-msg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('err', !!err);
+    const box = $('#gate-next'), btn = $('#gate-next-btn');
+    const labels = { signin: 'Go to Sign in', signup: 'Create an account', reset: 'Send a reset email (may have to wait)', resend: 'Resend confirmation email', retry: 'Try again' };
+    if (box && btn && action && labels[action]) { box.classList.remove('hidden'); btn.dataset.next = action; btn.textContent = labels[action]; }
+    else if (box) { box.classList.add('hidden'); if (btn) btn.dataset.next = ''; }
+  };
+  const showError = (er) => {
+    const x = (window.Acct && Acct.explain) ? Acct.explain(er) : { text: (er && er.message) || String(er || 'Something went wrong'), action: '' };
+    if (x.code === 'unconfirmed' && $('#resend')) $('#resend').hidden = false;
+    gateMsg(x.text, true, x.action); shake(); H('error');
+  };
+  const bindPeek = (btn, input) => {
+    if (!btn || !input) return;
+    btn.addEventListener('click', () => {
+      const on = input.type === 'password'; input.type = on ? 'text' : 'password';
+      btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); H('light');
+    });
+  };
+  const setBusy = (root, on, label) => {
+    if (!root) return;
+    root.setAttribute('aria-busy', on ? 'true' : 'false');
+    root.querySelectorAll('button, input').forEach(el => {
+      if (el.classList.contains('peek') || el.id === 'otp-back') return;
+      if (el.tagName === 'BUTTON') el.disabled = !!on;
+    });
+    const span = root.querySelector('.unseal span');
+    if (span) { if (on) { if (!span.dataset.rest) span.dataset.rest = span.textContent; span.textContent = label || 'Please wait…'; } else if (span.dataset.rest) span.textContent = span.dataset.rest; }
+  };
+  const syncOffline = () => {
+    const b = $('#offline-banner'); if (!b) return;
+    const off = window.Acct ? Acct.isOffline() : (typeof navigator !== 'undefined' && !navigator.onLine);
+    b.classList.toggle('hidden', !off);
+  };
+  addEventListener('online', syncOffline); addEventListener('offline', syncOffline); syncOffline();
   const shake = () => { const f = $('#unlock'); if (!f) return; f.classList.add('shake'); setTimeout(() => f.classList.remove('shake'), 450); };
   /* key attempts: 5 misses -> 1 min wait, doubling to 30 min (PBKDF2 600k also slows guessing) */
   const KL = 'sobo-key-lock';
@@ -615,7 +650,6 @@
     try {
       const me = await Acct.me();
       if (me.status !== 'active') { await Acct.signOut(); throw new Error('This account is suspended. Contact support.'); }
-      if (!me.email_confirmed) { await Acct.signOut(); throw new Error('Please confirm your email first. Check your inbox.'); }
       ACC = me;
       if (window.Play) await Play.boot('acct|' + me.id);
       if (window.Chi9) Chi9.boot();
@@ -636,7 +670,9 @@
   }
   function gtab(t) {
     $$('[data-gtab]').forEach(b => b.classList.toggle('on', b.dataset.gtab === t));
-    $$('[data-gpane]').forEach(f => f.classList.toggle('hidden', f.dataset.gpane !== t));
+    const otp = $('#f-otp');
+    if (t === 'otp') { $$('[data-gpane]').forEach(f => f.classList.add('hidden')); if (otp) otp.classList.remove('hidden'); }
+    else { if (otp) otp.classList.add('hidden'); $$('[data-gpane]').forEach(f => f.classList.toggle('hidden', f.dataset.gpane !== t)); }
     gateMsg(window.Acct && !Acct.ready && t !== 'key' ? 'Accounts are opening soon. Use a login key or the free preview for now.' : '');
   }
   async function acctAction(a) {
@@ -657,14 +693,61 @@
   /* ── events ── */
   $('#unlock').addEventListener('submit', (e) => { e.preventDefault(); unlock($('#pass').value); });
   $$('[data-gtab]').forEach(b => b.addEventListener('click', () => { gtab(b.dataset.gtab); H('light'); }));
-  $('#f-in').addEventListener('submit', async (e) => { e.preventDefault(); const btn = $('#f-in .unseal'); btn.disabled = true;
-    try { await Acct.signIn($('#in-email').value, $('#in-pass').value); $('#in-pass').value = ''; await enterAccount(); } catch (er) { gateMsg(er.message, true); shake(); H('error'); } finally { btn.disabled = false; } });
-  $('#f-up').addEventListener('submit', async (e) => { e.preventDefault(); const btn = $('#f-up .unseal'); btn.disabled = true;
-    try { const r = await Acct.signUp({ email: $('#up-email').value, password: $('#up-pass').value, phone: $('#up-phone').value, name: $('#up-name').value, adult: $('#up-adult').checked, terms: $('#up-terms').checked });
-      $('#up-pass').value = ''; if (r.needsConfirm) { gtab('in'); $('#in-email').value = $('#up-email').value; gateMsg('Check your email and tap the link to confirm, then sign in here.'); } else await enterAccount(); }
-    catch (er) { gateMsg(er.message, true); shake(); H('error'); } finally { btn.disabled = false; } });
-  $('#forgot').addEventListener('click', async () => { try { await Acct.reset($('#in-email').value); gateMsg('If that email has an account, a reset link is on its way.'); } catch (er) { gateMsg(er.message, true); } });
-  $('#resend').addEventListener('click', async () => { try { await Acct.resend($('#in-email').value); gateMsg('If that email is waiting for confirmation, a new link is on its way.'); } catch (er) { gateMsg(er.message, true); } });
+  bindPeek($('#in-peek'), $('#in-pass')); bindPeek($('#up-peek'), $('#up-pass'));
+  if (window.Acct) { const last = Acct.lastEmail(); if (last) { const a = $('#in-email'), b = $('#up-email'); if (a && !a.value) a.value = last; if (b && !b.value) b.value = last; } }
+  let authBusy = false, resendUntil = 0;
+  const goGoogle = async () => { if (authBusy) return; authBusy = true; gateMsg('Opening Google…');
+    try { await Acct.signInWithGoogle(); } catch (er) { showError(er); } finally { authBusy = false; } };
+  $('#in-google').addEventListener('click', goGoogle);
+  $('#up-google').addEventListener('click', goGoogle);
+  $('#f-in').addEventListener('submit', async (e) => { e.preventDefault(); if (authBusy) return; authBusy = true; setBusy($('#f-in'), true, 'Signing in…');
+    try { await Acct.signIn($('#in-email').value, $('#in-pass').value); $('#in-pass').value = ''; await enterAccount(); }
+    catch (er) { showError(er); } finally { authBusy = false; setBusy($('#f-in'), false); } });
+  $('#f-up').addEventListener('submit', async (e) => { e.preventDefault(); if (authBusy) return; authBusy = true; setBusy($('#f-up'), true, 'Creating account…');
+    try {
+      const r = await Acct.signUp({ email: $('#up-email').value, password: $('#up-pass').value, phone: $('#up-phone').value, name: $('#up-name').value, adult: $('#up-adult').checked, terms: $('#up-terms').checked });
+      $('#up-pass').value = '';
+      if (r.alreadyRegistered) { gtab('in'); $('#in-email').value = r.email || $('#up-email').value; gateMsg('This email already has an account. Sign in with your password — you do not need to wait for an email.', false, 'reset'); }
+      else if (r.needsConfirm) { gtab('in'); $('#in-email').value = $('#up-email').value; gateMsg('Your account is almost ready. If a confirmation email arrives, open the link. You can also try signing in with your password.'); }
+      else await enterAccount();
+    } catch (er) { showError(er); } finally { authBusy = false; setBusy($('#f-up'), false); } });
+  const showOtp = () => { gtab('otp'); const c = $('#in-otp'); if (c) { c.value = ''; setTimeout(() => c.focus(), 50); } };
+  $('#in-otp-send').addEventListener('click', async () => {
+    if (authBusy) return; const email = ($('#in-email') && $('#in-email').value) || '';
+    if (!email) { gateMsg('Type your email first, then tap Email me a sign-in link.', true); return; }
+    authBusy = true; setBusy($('#f-in'), true, 'Sending…');
+    try { await Acct.sendSignInLink(email); showOtp(); gateMsg('If an email arrives, open the link or type the code below. If it does not, go back and use your password — no need to wait.'); }
+    catch (er) { showError(er); } finally { authBusy = false; setBusy($('#f-in'), false); }
+  });
+  $('#f-otp').addEventListener('submit', async (e) => { e.preventDefault(); if (authBusy) return; authBusy = true; setBusy($('#f-otp'), true, 'Checking…');
+    try { await Acct.verifyEmailOtp($('#in-email').value, $('#in-otp').value); $('#in-otp').value = ''; await enterAccount(); }
+    catch (er) { showError(er); } finally { authBusy = false; setBusy($('#f-otp'), false); } });
+  $('#otp-back').addEventListener('click', () => { gtab('in'); gateMsg('Sign in with your password. That works immediately.'); });
+  let resetBusy = false;
+  $('#forgot').addEventListener('click', async () => {
+    if (resetBusy) return; resetBusy = true;
+    try { await Acct.reset($('#in-email').value); gateMsg('If that email has an account, a reset link is on its way. If it does not arrive, the free mailer may be paused for about an hour — you can still sign in with your password right now.'); }
+    catch (er) { showError(er); } finally { resetBusy = false; }
+  });
+  const tickResend = () => {
+    const b = $('#resend'); if (!b || b.hidden) return;
+    const left = Math.ceil((resendUntil - Date.now()) / 1000);
+    if (left > 0) { b.disabled = true; b.textContent = 'Resend available in ' + left + 's'; setTimeout(tickResend, 1000); }
+    else { b.disabled = false; b.textContent = 'Resend confirmation email'; }
+  };
+  $('#resend').addEventListener('click', async () => {
+    if (Date.now() < resendUntil) return;
+    try { await Acct.resend($('#in-email').value); resendUntil = Date.now() + 60000; $('#resend').hidden = false; tickResend(); gateMsg('If that email is waiting for confirmation, a new link is on its way. If it does not arrive, wait about an hour, or sign in with your password if you already confirmed.'); }
+    catch (er) { showError(er); if (Acct.explain(er).code === 'unconfirmed') { $('#resend').hidden = false; } }
+  });
+  $('#gate-next-btn').addEventListener('click', () => {
+    const a = $('#gate-next-btn').dataset.next;
+    if (a === 'signin') gtab('in');
+    else if (a === 'signup') gtab('up');
+    else if (a === 'reset') $('#forgot').click();
+    else if (a === 'resend') { const b = $('#resend'); b.hidden = false; b.click(); }
+    else if (a === 'retry') { const vis = document.querySelector('.gform:not(.hidden)'); if (vis) vis.requestSubmit ? vis.requestSubmit() : vis.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
+  });
   $('#preview').addEventListener('click', () => openPreview());
   $('#seeplans').addEventListener('click', () => openPreview('pricing'));
   $('#probtn').addEventListener('click', () => go('pricing'));
